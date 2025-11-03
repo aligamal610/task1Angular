@@ -1,0 +1,19 @@
+<div class="mb-3 text-center">
+  <button class="btn btn-primary" (click)="toggle()">
+    {{ showUsers ? 'Hide' : 'Show' }} Users
+  </button>
+</div>
+
+<div *ngIf="showUsers" class="row justify-content-center">
+  <div *ngFor="let user of users" 
+       class="col-md-4 mb-3"
+       [ngClass]="{ 'border-success': user.active, 'border-danger': !user.active }"
+       [ngStyle]="{ 'background-color': user.active ? '#e6ffe6' : '#ffe6e6' }">
+    <div class="card p-3 shadow-sm">
+      <h5>{{ user.name }}</h5>
+      <h5>{{ user.email }}</h5>
+      <p>Status: {{ user.active ? 'Active' : 'Inactive' }}</p>
+    </div>
+  </div>
+</div>
+

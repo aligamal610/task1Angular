@@ -1,7 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { Users } from './users/users';
+import { Home } from './home/home';
+import { Reports } from './reports/reports';
+import { Settings } from './settings/settings';
 
-const routes: Routes = [];
+
+const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: Home },
+  { path: 'users', component: Users },
+  { path: 'reports', component: Reports },
+  { path: 'settings', component: Settings }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
